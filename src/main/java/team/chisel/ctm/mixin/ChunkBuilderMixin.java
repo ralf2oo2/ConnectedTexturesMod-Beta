@@ -17,8 +17,8 @@ public class ChunkBuilderMixin {
 
     @WrapOperation(method = "rebuild", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/Block;getRenderLayer()I"))
     int renderCTM(Block instance, Operation<Integer> original, @Local(ordinal = 7)int var11, @Local(name = "var18") int blockId, @Local(ordinal = 9) LocalIntRef var13){
+        CTMRenderContext.setRenderLayer(var11);
         if(UnbakedModelLoadingFinishedListener.shouldRenderInLayer(blockId, var11)){
-            CTMRenderContext.setRenderLayer(var11);
             var13.set(var13.get() | 1);
             return var11;
         }
